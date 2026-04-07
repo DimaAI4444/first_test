@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автоворонки продаж | Увеличьте продажи в 3 раза</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: linear-gradient(135deg, #081424 0%, #00d1ff 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at top, rgba(0,209,255,0.18), transparent 35%),
+                        linear-gradient(135deg, #061527 0%, #071f44 60%, #001024 100%);
+            color: white;
+            padding: 100px 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideDown 0.8s ease-out 0.2s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #00d1ff;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Statistics */
+        .stats {
+            background: #f8f9fa;
+            padding: 60px 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #00d1ff;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(0,209,255,0.12) 0%, rgba(0,209,255,0.06) 100%);
+            border-left: 4px solid #00d1ff;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 30px rgba(0,209,255,0.22);
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Funnel Stages */
+        .funnel {
+            padding: 80px 2rem;
+            background: #f8f9fa;
+        }
+
+        .funnel-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .funnel-stage {
+            background: white;
+            margin-bottom: 1.5rem;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #00d1ff;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.3s;
+        }
+
+        .funnel-stage:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .funnel-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d1ff;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .funnel-content h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .funnel-content p {
+            color: #666;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #081530 0%, #001024 55%, #00d1ff 100%);
+            color: white;
+            padding: 80px 2rem;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #00d1ff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00d1ff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: block;
+            }
+
+            .funnel-stage {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">� drozdov_ai</div>
+            <ul>
+                <li><a href="#features">Услуги</a></li>
+                <li><a href="#funnel">Этапы</a></li>
+                <li><a href="#cta">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Автоворонки Продаж</h1>
+            <p>Увеличьте выручку в 3 раза с помощью эффективных автоматизированных воронок</p>
+            <div>
+                <button class="btn">Начать бесплатно</button>
+                <button class="btn btn-secondary">Смотреть демо</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number">+300%</div>
+                <div class="stat-label">Рост продаж</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Активных клиентов</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Техническая поддержка</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Гарантия работоспособности</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <h2 class="section-title">Наши Преимущества</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Быстрая настройка</h3>
+                <p>Создайте воронку продаж за 10 минут без знания программирования. Интуитивный конструктор для всех.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Точный Таргетинг</h3>
+                <p>Привлекайте нужных клиентов с помощью умной аналитики и персонализированных предложений.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Аналитика в реальном времени</h3>
+                <p>Отслеживайте конверсию на каждом этапе воронки и оптимизируйте результаты моментально.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>ROI гарантирован</h3>
+                <p>Увеличивайте прибыль, снижая затраты на привлечение клиентов через оптимизированные воронки.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>Интеграция с CRM</h3>
+                <p>Легко интегрируйте с популярными инструментами: Bitrix24, Monday, Pipedrive и другими.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Безопасность данных</h3>
+                <p>Ваши данные защищены на уровне банков с шифрованием и резервным копированием.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funnel Stages -->
+    <section class="funnel" id="funnel">
+        <div class="funnel-container">
+            <h2 class="section-title">Этапы Автоворонки</h2>
+            
+            <div class="funnel-stage">
+                <div class="funnel-number">1</div>
+                <div class="funnel-content">
+                    <h3>Привлечение</h3>
+                    <p>Собирайте контакты потенциальных клиентов через целевые объявления, посадочные страницы и социальные сети.</p>
+                </div>
+            </div>
+
+            <div class="funnel-stage">
+                <div class="funnel-number">2</div>
+                <div class="funnel-content">
+                    <h3>Взаимодействие</h3>
+                    <p>Отправляйте автоматические письма и сообщения, чтобы усилить интерес клиента к продукту.</p>
+                </div>
+            </div>
+
+            <div class="funnel-stage">
+                <div class="funnel-number">3</div>
+                <div class="funnel-content">
+                    <h3>Продажа</h3>
+                    <p>Конвертируйте заинтересованные лиды в платежеспособных клиентов с помощью оптимизированных предложений.</p>
+                </div>
+            </div>
+
+            <div class="funnel-stage">
+                <div class="funnel-number">4</div>
+                <div class="funnel-content">
+                    <h3>Удержание</h3>
+                    <p>Развивайте долгосрочные отношения с клиентами через программу лояльности и персональное обслуживание.</p>
+                </div>
+            </div>
+
+            <div class="funnel-stage">
+                <div class="funnel-number">5</div>
+                <div class="funnel-content">
+                    <h3>Масштабирование</h3>
+                    <p>Используйте аналитику для масштабирования успешных воронок и максимизации прибыли.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <h2>Готовы начать?</h2>
+            <p>Получите доступ к мощной системе управления автоворонками уже сегодня</p>
+            <button class="btn">Получить бесплатный доступ</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>О компании</h4>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Карьера</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="#">Документация</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Поддержка</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="mailto:info@drozdov_ai.ru">info@drozdov_ai.ru</a></li>
+                    <li><a href="tel:+79999999999">+7 (999) 999-99-99</a></li>
+                    <li>Москва, Россия</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 drozdov_ai. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-item, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Button interactions
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Спасибо за интерес! Скоро вы будете перенаправлены на форму регистрации.');
+            });
+        });
+    </script>
+</body>
+</html>
